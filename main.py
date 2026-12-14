@@ -7,7 +7,7 @@ their parts, and a synthesizer merges everything into a final answer.
 
 Usage:
     python main.py
-    # Then open http://localhost:8005/docs
+    # Then open http://127.0.0.1:8005/docs
 """
 
 import logging
@@ -54,4 +54,4 @@ register_routes(app, pool, orchestrator)
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("main:app", host="0.0.0.0", port=config.port, reload=True)
+    uvicorn.run("main:app", host="127.0.0.1", port=config.port)
