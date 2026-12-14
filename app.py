@@ -36,10 +36,9 @@ agents = st.multiselect(
 max_tokens = st.slider("max tokens per agent", 100, 500, 300)
 
 if st.button("run pipeline", type="primary", use_container_width=True) and task.strip():
-    full_agents = ["planner"] + agents + ["synthesizer"]
 
     with st.spinner("running multi-agent pipeline..."):
-        result = orchestrator.run(task, agents=full_agents, max_tokens=max_tokens)
+        result = orchestrator.run(task, agent_names=agents, max_tokens=max_tokens)
 
     # show the plan
     with st.expander("phase 1: planning", expanded=True):
